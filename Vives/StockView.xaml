@@ -1,0 +1,175 @@
+﻿<Page x:Class="ChemicalWarehouseWPF1.Views.StockView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Остатки"
+      Background="#F5F5F5">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Используем WrapPanel для автоматического переноса -->
+        <WrapPanel Grid.Row="0" Margin="0,0,0,15">
+            <Border Width="145" Height="75" Background="White" CornerRadius="8" Margin="0,0,8,8" Padding="10,8">
+                <StackPanel>
+                    <TextBlock Text="Всего" Foreground="#666" FontSize="11" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtTotalItems" Text="0" Foreground="#2A6F97" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Width="145" Height="75" Background="White" CornerRadius="8" Margin="0,0,8,8" Padding="10,8">
+                <StackPanel>
+                    <TextBlock Text="Кол-во" Foreground="#666" FontSize="11" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtTotalQuantity" Text="0" Foreground="#2A6F97" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Width="145" Height="75" Background="#E8F5E9" CornerRadius="8" Margin="0,0,8,8" Padding="10,8">
+                <StackPanel>
+                    <TextBlock Text="Норма" Foreground="#4CAF50" FontSize="11" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtNormal" Text="0" Foreground="#4CAF50" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Width="145" Height="75" Background="#FFF3E0" CornerRadius="8" Margin="0,0,8,8" Padding="10,8">
+                <StackPanel>
+                    <TextBlock Text="Истекают" Foreground="#FF9800" FontSize="11" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtLowStock" Text="0" Foreground="#FF9800" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Width="145" Height="75" Background="#FFEBEE" CornerRadius="8" Margin="0,0,8,8" Padding="10,8">
+                <StackPanel>
+                    <TextBlock Text="Просрочка" Foreground="#F44336" FontSize="11" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtExpired" Text="0" Foreground="#F44336" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+
+            <Border Width="145" Height="75" Background="#F5F5F5" CornerRadius="8" Margin="0,0,0,8" Padding="10,8">
+                <StackPanel>
+                    <TextBlock Text="Закончилось" Foreground="#000000" FontSize="11" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtFinished" Text="0" Foreground="#000000" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+
+        <DataGrid Grid.Row="1" x:Name="dgStock" AutoGenerateColumns="False" IsReadOnly="True"
+                  Background="White" BorderBrush="#E0E0E0" BorderThickness="1">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#2A6F97"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="Height" Value="35"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                    <Setter Property="Padding" Value="10,0"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Background" Value="White"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#2A6F97"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                            <Setter Property="Background" Value="#F9F9F9"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="РЕАГЕНТ" Binding="{Binding ReagentName}" Width="180">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="10,0,0,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="ПАРТИЯ" Binding="{Binding BatchNumber}" Width="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="10,0,0,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="КОЛ-ВО" Binding="{Binding CurrentQuantity}" Width="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="10,0,0,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="ЕД." Binding="{Binding UnitSymbol}" Width="60">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="МЕСТО" Binding="{Binding LocationCode}" Width="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="10,0,0,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="СРОК" Binding="{Binding ExpirationDate, StringFormat=dd.MM.yyyy}" Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="10,0,0,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTemplateColumn Header="СТАТУС" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="12" Padding="8,3" Margin="5,2">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#4CAF50"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Status}" Value="Просрочено">
+                                                <Setter Property="Background" Value="#F44336"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Status}" Value="Истекает">
+                                                <Setter Property="Background" Value="#FF9800"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Status}" Value="Закончилось">
+                                                <Setter Property="Background" Value="#000000"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Status}" Value="Норма">
+                                                <Setter Property="Background" Value="#4CAF50"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock Text="{Binding Status}" Foreground="White" FontSize="11" 
+                                           FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

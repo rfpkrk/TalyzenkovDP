@@ -1,0 +1,72 @@
+﻿<Page x:Class="ChemicalWarehouseWPF1.Vives.ReagentsView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Реагенты"
+      Background="#F5F5F5">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnAdd" Content="Добавить" Width="100" Height="35" 
+                    Background="#2A6F97" Foreground="White" BorderThickness="0" Click="BtnAdd_Click"/>
+            <Button x:Name="btnEdit" Content="Изменить" Width="100" Height="35" 
+                    Background="#F0F3F5" Foreground="#2A6F97" BorderBrush="#2A6F97" BorderThickness="1"
+                    Margin="10,0" IsEnabled="False" Click="BtnEdit_Click"/>
+            <Button x:Name="btnDelete" Content="Удалить" Width="100" Height="35" 
+                    Background="#F0F3F5" Foreground="#2A6F97" BorderBrush="#2A6F97" BorderThickness="1"
+                    IsEnabled="False" Click="BtnDelete_Click"/>
+            <Button x:Name="btnRefresh" Content="Обновить" Width="100" Height="35" 
+                    Background="#F0F3F5" Foreground="#2A6F97" BorderBrush="#2A6F97" BorderThickness="1" 
+                    Margin="10,0,0,0" Click="BtnRefresh_Click"/>
+
+            <!-- Исправленное поле поиска -->
+            <TextBox x:Name="txtSearch" Width="200" Height="35" Margin="20,0,0,0" 
+                     Padding="10,0" VerticalContentAlignment="Center"
+                     TextChanged="TxtSearch_TextChanged"
+                     BorderBrush="#E0E0E0" BorderThickness="1" Background="White"
+                     Foreground="Black" FontSize="13"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" x:Name="dgReagents" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionChanged="DgReagents_SelectionChanged"
+                  MouseDoubleClick="DgReagents_MouseDoubleClick"
+                  Background="White" BorderThickness="0"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#E0E0E0"
+                  VerticalGridLinesBrush="Transparent"
+                  RowHeight="40">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="КОД" Binding="{Binding ReagentCode}" Width="90"/>
+                <DataGridTextColumn Header="НАИМЕНОВАНИЕ" Binding="{Binding ReagentName}" Width="200"/>
+                <DataGridTextColumn Header="ФОРМУЛА" Binding="{Binding ChemicalFormula}" Width="100"/>
+                <DataGridTextColumn Header="CAS" Binding="{Binding CASNumber}" Width="120"/>
+                <DataGridTextColumn Header="ТИП" Binding="{Binding TypeName}" Width="100"/>
+                <DataGridTextColumn Header="КЛАСС" Binding="{Binding HazardClass}" Width="110"/>
+                <DataGridTextColumn Header="ЕД." Binding="{Binding UnitSymbol}" Width="60"/>
+                <DataGridTextColumn Header="МИН" Binding="{Binding MinStockLevel}" Width="60"/>
+                <DataGridTextColumn Header="МАКС" Binding="{Binding MaxStockLevel}" Width="60"/>
+                <DataGridCheckBoxColumn Header="АКТИВЕН" Binding="{Binding IsActive}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Background="#F5F5F5" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="txtStatus" Text="Готов" Foreground="#666" FontSize="12"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Text="Всего:" Foreground="#666" FontSize="12" Margin="0,0,5,0"/>
+                    <TextBlock x:Name="txtCount" Text="0" Foreground="#2A6F97" FontSize="12" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
